@@ -1,0 +1,98 @@
+/* =========================================
+   1. PENGATURAN HALAMAN UTAMA (BODY)
+   Fungsi: Memastikan layar penuh dan meletakkan kartu di tengah
+========================================= */
+body {
+    display: flex; /* Mengaktifkan mode flexbox untuk menyusun elemen */
+    justify-content: center; /* Memposisikan kartu tepat di tengah secara horizontal (kiri-kanan) */
+    align-items: center; /* Memposisikan kartu tepat di tengah secara vertikal (atas-bawah) */
+    min-height: 100vh; /* Mengambil tinggi 100% dari layar perangkat */
+    margin: 0; /* Menghapus jarak tepian bawaan dari browser */
+    background-color: #f0f0f0; /* Memberikan warna latar belakang halaman menjadi abu-abu terang */
+    font-family: 'Arial', sans-serif; /* Mengubah gaya tulisan bawaan */
+}
+
+/* =========================================
+   2. KARTU UTAMA (PEMBUNGKUS KIRI & KANAN)
+   Fungsi: Membentuk kotak kartu dan membagi layarnya
+========================================= */
+.card-container {
+    display: flex; /* KUNCI UTAMA: Memaksa elemen di dalamnya berbaris ke samping (kiri & kanan) */
+    width: 900px; /* Menentukan lebar total kartu */
+    height: 550px; /* Menentukan tinggi total kartu */
+    background-color: #ffffff; /* Warna dasar kartu putih */
+    border-radius: 20px; /* Membuat sudut-sudut kartu menjadi melengkung/membulat */
+    overflow: hidden; /* Mencegah warna/elemen anak tumpah keluar dari lengkungan sudut */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Memberikan efek bayangan agar terlihat seperti kartu nyata */
+}
+
+/* =========================================
+   3. PANEL KIRI (BAGIAN TEKS & GRADASI MERAH)
+   Fungsi: Mengatur area warna merah dan menengahkan teks di dalamnya
+========================================= */
+.left-panel {
+    flex: 1; /* Menyuruh panel ini mengambil 1 bagian penuh (50% dari total ruang) */
+    background: linear-gradient(to bottom, #FF4B4B, #8B2C2C); /* Memberikan warna latar belakang gradasi dari atas ke bawah */
+    color: #ffffff; /* Mengubah warna semua teks di dalam panel ini menjadi putih */
+    padding: 60px; /* Memberikan jarak bernapas di dalam panel agar teks tidak menempel ke pinggir */
+    
+    /* Tiga baris di bawah ini berfungsi menengahkan teks secara vertikal */
+    display: flex; 
+    flex-direction: column; /* Menyusun teks berbaris ke bawah */
+    justify-content: center; /* Mendorong kumpulan teks agar berada di tengah-tengah tinggi panel */
+}
+
+/* Mengatur spesifik untuk teks Judul di panel kiri */
+.left-panel h1 {
+    font-size: 48px; /* Memperbesar ukuran huruf judul */
+    line-height: 1.2; /* Mengatur jarak kerapatan antar baris kalimat */
+    margin-bottom: 20px; /* Memberi jarak antara judul dengan paragraf di bawahnya */
+    margin-top: 0; /* Menghilangkan jarak bawaan di atas judul */
+}
+
+/* Mengatur spesifik untuk teks paragraf di panel kiri */
+.right-panel p {
+    font-size: 15px; /* Mengatur ukuran huruf paragraf */
+    line-height: 1.5; /* Mengatur jarak kerapatan antar baris kalimat */
+     margin: 0; /* Menghilangkan jarak bawaan di sekitar paragraf */
+    text-align: center; /* Mengatur teks paragraf agar rata tengah secara horizontal */
+}
+
+/* =========================================
+   4. PANEL KANAN (BAGIAN TOMBOL)
+   Fungsi: Mengatur area putih dan memposisikan tombol persis di tengah
+========================================= */
+.right-panel {
+    flex: 1; /* Menyuruh panel ini mengambil sisa 1 bagian penuh (50% dari total ruang) */
+    
+    /* Empat baris di bawah ini untuk menengahkan tombol secara vertikal dan horizontal */
+    display: flex;
+    flex-direction: column; /* Menyusun tombol berbaris ke bawah */
+    justify-content: center; /* Menengahkan tombol secara vertikal (atas-bawah) */
+    align-items: center; /* Menengahkan tombol secara horizontal (kiri-kanan) */
+    gap: 25px; /* Memberikan jarak pemisah antara tombol SIGN UP dan SIGN IN */
+}
+
+/* =========================================
+   5. PENGATURAN TOMBOL (BUTTONS)
+   Fungsi: Membentuk tombol menjadi bentuk kapsul dan memberi warna
+========================================= */
+.btn {
+    width: 200px; /* Lebar pasti dari tombol */
+    height: 40px; /* Tinggi pasti dari tombol */
+    background-color: #B53E3E; /* Memberikan warna merah gelap pada tombol */
+    color: #ffffff; /* Mengubah teks di dalam tombol menjadi putih */
+    border: none; /* Menghilangkan garis pinggiran bawaan browser pada tombol */
+    border-radius: 50px; /* Membuat sudut tombol sangat melengkung hingga membentuk kapsul */
+    font-size: 18px; /* Ukuran teks tombol */
+    font-weight: bold; /* Menebalkan teks tombol */
+    cursor: pointer; /* Mengubah ikon kursor panah menjadi bentuk "tangan menunjuk" */
+    transition: background-color 0.3s ease; /* Memberikan efek animasi transisi warna yang halus saat disorot */
+}
+
+/* Efek khusus ketika mouse menyorot/berada di atas tombol */
+.btn:hover {
+    background-color: #8B2C2C; /* Mengubah warna tombol menjadi lebih gelap sebagai respon visual */
+}
+
+
